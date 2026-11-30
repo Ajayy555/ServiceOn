@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { X, Star, CheckCircle2, Calendar, Clock, Tag, ShieldCheck } from "lucide-react";
@@ -31,7 +33,7 @@ export function ServiceDetailModal({ service, onClose, onBookingSuccess }) {
   const fetchSlots = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5001/slots?serviceId=${service._id}&date=${selectedDate}`,
+        `${API_BASE_URL}/slots?serviceId=${service._id}&date=${selectedDate}`,
         { withCredentials: true }
       );
       const available = res.data.slots || [];
@@ -60,7 +62,7 @@ export function ServiceDetailModal({ service, onClose, onBookingSuccess }) {
       // Step 1: Lock slot if selected
       if (selectedSlotId) {
         await axios.post(
-          `http://localhost:5001/slots/${selectedSlotId}/lock`,
+          `${API_BASE_URL}/slots/${selectedSlotId}/lock`,
           {},
           { withCredentials: true }
         );
@@ -80,7 +82,7 @@ export function ServiceDetailModal({ service, onClose, onBookingSuccess }) {
         paymentMode,
       };
 
-      const res = await axios.post("http://localhost:5001/bookings", payload, {
+      const res = await axios.post(API_BASE_URL + "/bookings", payload, {
         withCredentials: true,
       });
 

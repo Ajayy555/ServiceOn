@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useEffect, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
@@ -13,7 +15,7 @@ import {
   Send, Trash2, KeyRound
 } from "lucide-react";
 
-const API = "http://localhost:5001";
+const API = API_BASE_URL;
 
 export default function OrderDetailPage() {
   const params = useParams();

@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import axios from "axios";
@@ -17,7 +19,7 @@ export default function PaymentSuccessPage() {
     if (!bookingId) return;
     // Fetch booking details to show confirmation info
     axios
-      .get(`http://localhost:5001/bookings/${bookingId}`, { withCredentials: true })
+      .get(`${API_BASE_URL}/bookings/${bookingId}`, { withCredentials: true })
       .then((res) => setBooking(res.data.booking))
       .catch(() => {}); // silent fail — just show generic success
   }, [bookingId]);

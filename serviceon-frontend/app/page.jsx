@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import axios from "axios";
@@ -51,10 +53,10 @@ export default function LandingPage() {
 
   const fetchCategoriesAndServices = async () => {
     try {
-      const catRes = await axios.get("http://localhost:5001/categories");
+      const catRes = await axios.get(API_BASE_URL + "/categories");
       setCategories(catRes.data.categories || []);
 
-      const svcRes = await axios.get("http://localhost:5001/services");
+      const svcRes = await axios.get(API_BASE_URL + "/services");
       setServices(svcRes.data.services || []);
     } catch (err) {
       console.error("Fetch error:", err.message);

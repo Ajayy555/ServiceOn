@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
@@ -57,7 +59,7 @@ export default function CustomerOrdersPage() {
   useEffect(() => {
     fetchCustomerOrders();
 
-    const socket = io("http://localhost:5001", {
+    const socket = io(API_BASE_URL, {
       withCredentials: true,
       transports: ["websocket"],
     });
@@ -87,7 +89,7 @@ export default function CustomerOrdersPage() {
   const fetchCustomerOrders = async () => {
     try {
       setLoading(true);
-      const meRes = await axios.get("http://localhost:5001/auth/me", { withCredentials: true });
+      const meRes = await axios.get(API_BASE_URL + "/auth/me", { withCredentials: true });
       const me = meRes.data.user;
 
       if (me && me.role !== "customer") {
@@ -95,13 +97,13 @@ export default function CustomerOrdersPage() {
         return;
       }
 
-      const res = await axios.get("http://localhost:5001/bookings", {
+      const res = await axios.get(API_BASE_URL + "/bookings", {
         withCredentials: true,
       });
       setBookings(res.data.bookings || []);
 
       // Fetch customer tickets
-      const ticketRes = await axios.get("http://localhost:5001/tickets", { withCredentials: true });
+      const ticketRes = await axios.get(API_BASE_URL + "/tickets", { withCredentials: true });
       setCustomerTickets(ticketRes.data.tickets || []);
     } catch (err) {
       console.error("Orders fetch error:", err.message);
@@ -119,7 +121,7 @@ export default function CustomerOrdersPage() {
     if (existingTicket) {
       setActiveTicket(existingTicket);
       try {
-        const res = await axios.get(`http://localhost:5001/tickets/${existingTicket._id}/messages`, {
+        const res = await axios.get(`${API_BASE_URL}/tickets/${existingTicket._id}/messages`, {
           withCredentials: true,
         });
         setChatMessages(res.data.messages || []);
@@ -141,7 +143,7 @@ export default function CustomerOrdersPage() {
     setTicketSending(true);
     try {
       const res = await axios.post(
-        "http://localhost:5001/tickets",
+        API_BASE_URL + "/tickets",
         {
           bookingId: supportModalBooking._id,
           subject: ticketSubject,
@@ -178,7 +180,7 @@ export default function CustomerOrdersPage() {
 
     try {
       const res = await axios.post(
-        `http://localhost:5001/tickets/${activeTicket._id}/messages`,
+        `${API_BASE_URL}/tickets/${activeTicket._id}/messages`,
         { content: replyText },
         { withCredentials: true }
       );
@@ -195,7 +197,7 @@ export default function CustomerOrdersPage() {
 
     try {
       await axios.post(
-        `http://localhost:5001/bookings/${reviewModalBooking._id}/review`,
+        `${API_BASE_URL}/bookings/${reviewModalBooking._id}/review`,
         { rating: ratingValue, comment: commentText },
         { withCredentials: true }
       );

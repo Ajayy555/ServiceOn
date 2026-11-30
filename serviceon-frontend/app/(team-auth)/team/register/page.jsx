@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -40,7 +42,7 @@ export default function EnterpriseTeamRegisterPage() {
       };
 
       const response = await axios.post(
-        "http://localhost:5001/auth/register",
+        API_BASE_URL + "/auth/register",
         payload,
         { withCredentials: true }
       );

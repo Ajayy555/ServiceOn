@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import axios from "axios";
@@ -9,7 +11,6 @@ import {
   AlertCircle, ChevronRight, Phone, PhoneOff, Zap
 } from "lucide-react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
 
 // ── Status label → color map ────────────────────────────────────────────────
 const JOB_STATUS_COLORS = {
@@ -194,7 +195,7 @@ export function AIAgentWidget() {
   useEffect(() => {
     let socket;
     import("socket.io-client").then(({ io }) => {
-      socket = io(API_BASE, {
+      socket = io(API_BASE_URL, {
         withCredentials: true,
         autoConnect: true,
         transports: ["websocket", "polling"],
@@ -322,7 +323,7 @@ export function AIAgentWidget() {
 
     try {
       const res = await axios.post(
-        `${API_BASE}/ai/chat`,
+        `${API_BASE_URL}/ai/chat`,
         {
           messages: updatedMessages.map((m) => ({ role: m.role, content: m.content })),
           geoLocation: geoLocation || null,

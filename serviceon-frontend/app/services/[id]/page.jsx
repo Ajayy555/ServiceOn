@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
@@ -52,7 +54,7 @@ export default function DedicatedServiceDetailPage() {
 
   const fetchUserProfileAddress = async () => {
     try {
-      const res = await axios.get("http://localhost:5001/auth/me", {
+      const res = await axios.get(API_BASE_URL + "/auth/me", {
         withCredentials: true,
       });
       const me = res.data.user;
@@ -80,10 +82,10 @@ export default function DedicatedServiceDetailPage() {
   const fetchServiceAndReviews = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`http://localhost:5001/services/${serviceId}`);
+      const res = await axios.get(`${API_BASE_URL}/services/${serviceId}`);
       setService(res.data.service);
 
-      const reviewRes = await axios.get(`http://localhost:5001/services/${serviceId}/reviews`);
+      const reviewRes = await axios.get(`${API_BASE_URL}/services/${serviceId}/reviews`);
       setReviews(reviewRes.data.reviews || []);
     } catch (err) {
       console.error("Service detail fetch error:", err.message);
@@ -95,7 +97,7 @@ export default function DedicatedServiceDetailPage() {
   const fetchSlots = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5001/slots?serviceId=${serviceId}&date=${selectedDate}`
+        `${API_BASE_URL}/slots?serviceId=${serviceId}&date=${selectedDate}`
       );
       const available = res.data.slots || [];
       setSlots(available);
@@ -141,7 +143,7 @@ export default function DedicatedServiceDetailPage() {
       if (selectedSlotId) {
         try {
           await axios.post(
-            `http://localhost:5001/slots/${selectedSlotId}/lock`,
+            `${API_BASE_URL}/slots/${selectedSlotId}/lock`,
             {},
             { withCredentials: true }
           );
@@ -166,7 +168,7 @@ export default function DedicatedServiceDetailPage() {
         paymentMode,
       };
 
-      const bookingRes = await axios.post("http://localhost:5001/bookings", payload, {
+      const bookingRes = await axios.post(API_BASE_URL + "/bookings", payload, {
         withCredentials: true,
       });
 
@@ -176,7 +178,7 @@ export default function DedicatedServiceDetailPage() {
       if (paymentMode === "online") {
         try {
           const sessionRes = await axios.post(
-            "http://localhost:5001/payments/create-session",
+            API_BASE_URL + "/payments/create-session",
             { bookingId: newBooking._id },
             { withCredentials: true }
           );

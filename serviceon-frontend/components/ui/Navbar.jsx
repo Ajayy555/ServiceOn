@@ -1,5 +1,7 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,7 +24,7 @@ export function Navbar() {
 
   const fetchMe = async () => {
     try {
-      const res = await axios.get("http://localhost:5001/auth/me", {
+      const res = await axios.get(API_BASE_URL + "/auth/me", {
         withCredentials: true,
       });
       dispatch(setUser(res.data.user));
@@ -33,7 +35,7 @@ export function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await axios.post("http://localhost:5001/auth/logout", {}, { withCredentials: true });
+      await axios.post(API_BASE_URL + "/auth/logout", {}, { withCredentials: true });
       dispatch(logoutUser());
       router.push("/login");
     } catch (err) {
