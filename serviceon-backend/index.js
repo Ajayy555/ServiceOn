@@ -20,6 +20,9 @@ const { checkStaffSLAExpirations } = require("./src/utils/assignmentEngine");
 connectDB();
 
 const app = express();
+// Render terminates requests at a single trusted proxy before they reach Express.
+// This lets req.ip (and express-rate-limit) use the forwarded client IP.
+app.set("trust proxy", 1);
 const server = http.createServer(app);
 
 // ── Initialize Socket.IO ──────────────────────────────────────────────────────
