@@ -1,0 +1,19 @@
+# Dependencies (each service has its own node_modules)
+node_modules/
+*/node_modules/
+
+# Environment variables — NEVER commit these
+.env
+*/.env
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
