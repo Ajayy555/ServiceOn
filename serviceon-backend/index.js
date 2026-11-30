@@ -39,18 +39,23 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(null, true); // Local development fallback
-    }
+    callback(null, !origin || allowedOrigins.includes(origin));
   },
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
 }));
 
-app.options("*", cors());
+// SameSite=None cookies are needed for the Vercel-to-Render API call. Reject
+// unsafe browser requests from any other origin to prevent cross-site actions.
+const safeMethods = new Set(["GET", "HEAD", "OPTIONS"]);
+app.use((req, res, next) => {
+  const origin = req.get("origin");
+  if (!origin || safeMethods.has(req.method) || allowedOrigins.includes(origin)) {
+    return next();
+  }
+  return res.status(403).json({ message: "Request origin not allowed." });
+});
 
 // Raw body parser — Stripe webhook MUST come BEFORE express.json()
 app.post("/payments/webhook", express.raw({ type: "application/json" }), stripeWebhook);

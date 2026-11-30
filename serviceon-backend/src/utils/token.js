@@ -69,23 +69,31 @@ const verifyRefreshToken = (token) => {
 
 const setCookies = (res, accessToken, refreshToken) => {
   const isProduction = process.env.NODE_ENV === "production";
+  const sameSite = isProduction ? "none" : "strict";
   res.cookie("accessToken", accessToken, {
     httpOnly: true,               // JS cannot read — XSS protection
     secure: isProduction,         // HTTPS only in prod
-    sameSite: "strict",           // no cross-site sending — CSRF protection
+    sameSite,                     // Vercel frontend calls Render API cross-site in production
     maxAge: 15 * 60 * 1000,      // 15 minutes in ms
   });
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: "strict",
+    sameSite,
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in ms
   });
 };
 
 const clearCookies = (res) => {
-  res.clearCookie("accessToken");
-  res.clearCookie("refreshToken");
+  const isProduction = process.env.NODE_ENV === "production";
+  const options = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "strict",
+    path: "/",
+  };
+  res.clearCookie("accessToken", options);
+  res.clearCookie("refreshToken", options);
 };
 
 module.exports = {
