@@ -641,7 +641,7 @@ export default function EnterpriseTeamDashboardPage() {
           <div className="space-y-4">
             <div>
               <h3 className="text-lg font-bold text-white">4-Hour SLA Expired ({slaExpiredBookings.length})</h3>
-              <p className="text-xs text-slate-400">Bookings where staff didn't accept within 4 hours. Needs immediate reassignment.</p>
+              <p className="text-xs text-slate-400">Bookings where staff didn&apos;t accept within 4 hours. Needs immediate reassignment.</p>
             </div>
 
             {slaExpiredBookings.length === 0 ? (
