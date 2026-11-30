@@ -2,7 +2,7 @@
 
 import { API_BASE_URL } from "@/lib/api";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
@@ -13,6 +13,14 @@ import { Card } from "@/components/ui/Card";
 import { Sparkles, Mail, Lock, AlertCircle, ArrowRight, ShieldCheck, Star } from "lucide-react";
 
 export default function CustomerLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <CustomerLoginForm />
+    </Suspense>
+  );
+}
+
+function CustomerLoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setErrorState] = useState("");
